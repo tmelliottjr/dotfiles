@@ -62,7 +62,8 @@ your Copilot session afterward, since skills load at session start.
 The installer never waits for input when no terminal is attached, which is how
 Codespaces runs it. Setting the default shell uses passwordless `sudo` when
 available. Otherwise it needs a terminal for the `chsh` password prompt, and
-without one it prints a warning and the command to run.
+without one it prints a warning and the command to run. When a step fails, the
+installer prints the step, line, and command before exiting.
 
 ## macOS Apps
 

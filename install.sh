@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
 
 # ===========================================================
 #  Dotfiles Installer
@@ -11,6 +11,11 @@ info()    { printf "\033[0;34m[INFO]\033[0m  %s\n" "$1"; }
 ok()      { printf "\033[0;32m[OK]\033[0m    %s\n" "$1"; }
 warn()    { printf "\033[1;33m[WARN]\033[0m  %s\n" "$1"; }
 err()     { printf "\033[0;31m[ERR]\033[0m   %s\n" "$1"; }
+
+on_error() {
+  err "${FUNCNAME[1]:-install.sh} failed at line $2 (exit $1): $3"
+}
+trap 'on_error $? $LINENO "$BASH_COMMAND"' ERR
 
 # --- Environment Detection ---------------------------------
 if [[ -d "/workspaces/.codespaces/.persistedshare/dotfiles/" ]]; then
