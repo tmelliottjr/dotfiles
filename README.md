@@ -55,9 +55,10 @@ your Copilot session afterward, since skills load at session start.
 5. Installs [NVM](https://github.com/nvm-sh/nvm)
 6. Installs [fzf](https://github.com/junegunn/fzf) (fuzzy finder)
 7. Installs [eza](https://eza.rocks/) (modern `ls`)
-8. Symlinks config files to `$HOME`
-9. Installs the [1up](https://github.com/github/1up) MCP server and registers it with Copilot CLI
-10. Sets zsh as the default shell
+8. Installs [zoxide](https://github.com/ajeetdsouza/zoxide) (`z` for jumping between directories)
+9. Symlinks config files to `$HOME`
+10. Installs the [1up](https://github.com/github/1up) MCP server and registers it with Copilot CLI
+11. Sets zsh as the default shell
 
 The installer never waits for input when no terminal is attached, which is how
 Codespaces runs it. Setting the default shell uses passwordless `sudo` when

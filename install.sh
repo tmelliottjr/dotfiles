@@ -192,6 +192,18 @@ install_eza() {
   fi
 }
 
+# --- zoxide -------------------------------------------------
+install_zoxide() {
+  if command -v zoxide >/dev/null 2>&1; then
+    ok "zoxide already installed"
+  else
+    info "Installing zoxide..."
+    curl -fsSL https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh \
+      | sh -s -- --bin-dir /usr/local/bin --man-dir /usr/local/share/man
+    ok "zoxide installed"
+  fi
+}
+
 # --- 1up MCP server -----------------------------------------
 register_1up_mcp() {
   local bin_path="$1"
@@ -407,6 +419,7 @@ main() {
   install_nvm
   install_fzf
   install_eza
+  install_zoxide
   install_1up
   create_symlinks
   setup_scripts
