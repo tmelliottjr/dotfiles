@@ -27,6 +27,12 @@ info "OS:        $OSTYPE"
 info "Codespace: $IS_CODESPACE"
 echo ""
 
+# Codespaces runs this script with a stdin pipe that never closes, so any
+# prompt would wait forever. Reading from /dev/null makes prompts fail instead.
+if [ ! -t 0 ]; then
+  exec </dev/null
+fi
+
 # --- Homebrew ----------------------------------------------
 install_homebrew() {
   if [[ "$OSTYPE" != "darwin"* ]] || [[ "$IS_CODESPACE" == true ]]; then
@@ -307,16 +313,43 @@ setup_scripts() {
 }
 
 # --- Default Shell ------------------------------------------
-set_default_shell() {
-  local zsh_path
-  zsh_path="$(command -v zsh)"
-
-  if [ "$SHELL" = "$zsh_path" ]; then
-    ok "zsh is already the default shell"
+login_shell() {
+  if [[ "$OSTYPE" == "darwin"* ]]; then
+    dscl . -read "/Users/$1" UserShell | awk '{print $2}'
   else
-    info "Setting zsh as default shell..."
-    chsh -s "$zsh_path" 2>/dev/null || sudo chsh -s "$zsh_path" "$(whoami)"
+    getent passwd "$1" | cut -d: -f7
+  fi
+}
+
+set_default_shell() {
+  local zsh_path user
+  if ! zsh_path="$(command -v zsh)"; then
+    err "zsh not found"
+    return 1
+  fi
+  user="$(id -un)"
+
+  if [ "$(login_shell "$user")" = "$zsh_path" ]; then
+    ok "zsh is already the default shell"
+    return
+  fi
+
+  info "Setting zsh as default shell..."
+  if sudo -n true 2>/dev/null; then
+    sudo -n chsh -s "$zsh_path" "$user"
+  elif [ -t 0 ]; then
+    chsh -s "$zsh_path"
+  else
+    warn "Skipping default shell: chsh needs a password and no terminal is attached"
+    warn "Run manually: chsh -s $zsh_path"
+    return
+  fi
+
+  if [ "$(login_shell "$user")" = "$zsh_path" ]; then
     ok "Default shell set to zsh"
+  else
+    err "Default shell is still $(login_shell "$user")"
+    return 1
   fi
 }
 

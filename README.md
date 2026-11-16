@@ -59,6 +59,11 @@ your Copilot session afterward, since skills load at session start.
 9. Installs the [1up](https://github.com/github/1up) MCP server and registers it with Copilot CLI
 10. Sets zsh as the default shell
 
+The installer never waits for input when no terminal is attached, which is how
+Codespaces runs it. Setting the default shell uses passwordless `sudo` when
+available. Otherwise it needs a terminal for the `chsh` password prompt, and
+without one it prints a warning and the command to run.
+
 ## macOS Apps
 
 `Brewfile` is the source of truth for apps installed on a Mac. It includes the
