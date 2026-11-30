@@ -315,7 +315,8 @@ set_default_shell() {
     ok "zsh is already the default shell"
   else
     info "Setting zsh as default shell..."
-    chsh -s "$zsh_path" 2>/dev/null || sudo chsh -s "$zsh_path" "$(whoami)"
+    # Bare chsh waits for a password on stdin, which hangs in Codespaces.
+    sudo -n chsh -s "$zsh_path" "$(whoami)" 2>/dev/null || chsh -s "$zsh_path"
     ok "Default shell set to zsh"
   fi
 }
