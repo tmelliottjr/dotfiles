@@ -119,9 +119,12 @@ before Copilot can see it.
 
 | Skill                        | Triggers on                                          |
 |------------------------------|------------------------------------------------------|
+| `address-copilot-feedback`   | Running `/address-copilot-feedback` on a PR stack    |
 | `design-code-change`         | Choosing between implementation approaches           |
 | `design-data-schema`         | Designing schemas, indexes, and migrations           |
 | `instrument-code-change`     | Adding logging, metrics, traces, or error reporting  |
+| `restack`                    | Running `/restack` to rebase and push a PR stack     |
+| `watch-pr`                   | Running `/watch-pr`, usually on a schedule           |
 | `write-code-comments`        | Writing or trimming comments and docstrings          |
 | `write-github-issue`         | Writing, drafting, or filing a GitHub issue          |
 | `write-pull-request`         | Writing a PR title, description, or opening a PR     |
